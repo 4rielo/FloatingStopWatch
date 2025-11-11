@@ -127,8 +127,8 @@ class BubbleServiceComposable: Service(), LifecycleOwner, SavedStateRegistryOwne
     private var maxScreenPossibleWidthDp: Dp = MAX_BUBBLE_WIDTH_DP_INITIAL_GUESS
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        timerConfiguration = intent?.getParcelableExtra("CONFIG") ?: StopwatchConfig.default()
-
+        val config = intent?.getStringExtra("CONFIG")
+        timerConfiguration = StopwatchConfig.fromJson(config)
         return START_STICKY
     }
 

@@ -8,8 +8,10 @@ class FloatingStopwatchApplication: Application() {
     override fun onCreate() {
         super.onCreate()
 
-        initKoin {
-            androidContext(this@FloatingStopwatchApplication)
-        }
+        initKoin (
+            config = {
+                androidContext(this@FloatingStopwatchApplication)
+            }
+        )
     }
 }

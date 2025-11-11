@@ -2,15 +2,14 @@ package com.ascarafia.floatingstopwatch.ui.presentation.permissions_screen
 
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.runtime.Composable
 import com.ascarafia.floatingstopwatch.domain.model.StopwatchConfig
 import android.provider.Settings
 import android.util.Log
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.result.launch
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,8 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
+import androidx.window.area.WindowAreaController
+import androidx.window.core.ExperimentalWindowApi
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalWindowApi::class)
 @Composable
 actual fun PermissionsScreen(
     modifier: Modifier,
@@ -60,6 +62,8 @@ actual fun PermissionsScreen(
         }
         snackbarShownOnce = false
     }
+
+    val windowAreaController = WindowAreaController.getOrCreate()
 
     LaunchedEffect(hasOverlayPermission) {
         if (!hasOverlayPermission && !snackbarShownOnce) {

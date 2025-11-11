@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.composeCompiler)
 
     alias(libs.plugins.parcelize)
+    alias(libs.plugins.serialization)
 }
 
 kotlin {
@@ -38,6 +39,8 @@ kotlin {
 
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
+
+            implementation(libs.androidx.window)
         }
 
         commonMain.dependencies {
@@ -54,6 +57,9 @@ kotlin {
             api(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
+
+            implementation(libs.kotlinx.serialization.json)
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -91,4 +97,5 @@ android {
 dependencies {
     debugImplementation(compose.uiTooling)
 }
+
 

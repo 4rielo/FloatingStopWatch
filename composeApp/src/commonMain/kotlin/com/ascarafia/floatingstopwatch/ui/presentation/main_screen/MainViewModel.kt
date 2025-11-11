@@ -7,7 +7,7 @@ import com.ascarafia.floatingstopwatch.domain.model.StopwatchConfig
 class MainViewModel(
     val platformServiceStarter: PlatformServiceStarter
 ): ViewModel() {
-    fun launchService(serviceConfig: StopwatchConfig) {
+    fun launchService(serviceConfig: String) {
         platformServiceStarter.startTimerService(serviceConfig)
     }
 }

@@ -19,14 +19,14 @@ import com.ascarafia.floatingstopwatch.domain.model.StopwatchConfig
 import com.ascarafia.floatingstopwatch.ui.presentation.main_screen.Views.ConfigurationScreen
 import com.ascarafia.floatingstopwatch.ui.presentation.permissions_screen.PermissionsScreen
 import org.jetbrains.compose.ui.tooling.preview.Preview
-
 @Composable
 fun MainScreenRoot(
     mainViewModel: MainViewModel
 ) {
     MainScreen(
         launchService = { serviceConfig ->
-            mainViewModel.launchService(serviceConfig)
+            val config = StopwatchConfig.toJson(serviceConfig)
+            mainViewModel.launchService(config)
         }
     )
 }

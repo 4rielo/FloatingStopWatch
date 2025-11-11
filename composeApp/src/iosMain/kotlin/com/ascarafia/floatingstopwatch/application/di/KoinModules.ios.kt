@@ -8,5 +8,5 @@ import org.koin.dsl.module
 
 actual val platformModule: Module
     get() = module {
-        single { PlatformServiceStarterIos() }.bind<PlatformServiceStarter>()
+        single { PlatformServiceStarterIos(get() ) }.bind<PlatformServiceStarter>()
     }

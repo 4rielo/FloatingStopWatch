@@ -3,4 +3,7 @@
 
     <string name="attribution_floating_bubble_label">Mostrar cronómetro como burbuja flotante sobre otras aplicaciones.</string>
     <string name="attribution_stopwatch_tone_label">Permite que el cronómetro flotante emita beeps.</string>
+
+    <string name="start_timer_shortcut_label">Iniciar cronómetro</string>
+
 </resources>
